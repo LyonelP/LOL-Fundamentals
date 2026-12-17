@@ -141,6 +141,14 @@ header {
   border: 1px solid rgba(201,170,113,0.18);
 }
 
+.video-card h2 {
+  margin: 0 0 16px 0;
+  font-size: 22px;
+  color: var(--gold);
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(201,170,113,0.25);
+}
+
 .video-card iframe {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -199,7 +207,7 @@ if (localStorage.getItem('lolfundamentals_logged_in') !== 'true') {
     <div class="matchup-right">
       <h2>Matchup Notes</h2>
       <ul>
-        <li>Ivern actually wins early duels, if he fights from a bush.</li>
+        <li>Ivern actually wins early duels, especially if he fights from a bush. The slows make it very difficult to proc your passive.</li>
         <li>This matchup becomes progressively better with items. You'll have Mercury Treads while Iverns hardly ever itemize MR.</li>
       </ul>
     </div>
@@ -220,6 +228,12 @@ if (localStorage.getItem('lolfundamentals_logged_in') !== 'true') {
     <p>
       Start raptors or red
     </p>
+  </div>
+
+  <!-- VOD -->
+  <div class="video-card">
+    <h2>VODs</h2>
+    <iframe src="https://www.youtube.com/embed/G_MO4TpXZgQ" allowfullscreen></iframe>
   </div>
 
 </div>
