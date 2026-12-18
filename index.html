@@ -206,67 +206,6 @@ header{background:linear-gradient(90deg,#0a0f14,#1b2838);border-bottom:2px solid
 .modalContent .planBadge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#c9aa71;color:#0d1117;font-size:.72em;font-weight:bold;padding:3px 10px;border-radius:4px;box-shadow:0 0 6px rgba(0,0,0,.4);z-index:10;white-space:nowrap;letter-spacing:0.5px}
 .modalContent .planBadge.bestValue{background:#c9aa71;color:#0d1117;}
 
-/* Compact Member Login Modal */
-#loginModal .modalContent {
-  max-width: 390px;
-  padding: 24px 24px 20px;
-}
-
-#loginModal h2 {
-  margin: 0 0 8px;
-}
-
-#loginModal p {
-  margin-bottom: 14px;
-}
-
-#loginModal input[type="email"],
-#loginModal input[type="password"] {
-  width: 100%;
-  max-width: 320px;
-  padding: 10px 12px;
-  margin: 6px auto;
-  box-sizing: border-box;
-}
-
-#loginModal .login-actions-row {
-  width: 100%;
-  max-width: 320px;
-  margin: 10px auto 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-#loginModal #modalLoginBtn {
-  padding: 10px 22px;
-  font-size: 0.98rem;
-  white-space: nowrap;
-}
-
-#loginModal #resetLinkModal {
-  margin: 0;
-  font-size: 0.85rem;
-  color: #c9aa71;
-  white-space: nowrap;
-}
-
-#loginModal .payment-separator {
-  margin: 14px 0 8px;
-}
-
-#loginModal .google-btn {
-  width: 100%;
-  max-width: 320px;
-  margin: 0 auto;
-}
-
-#loginModal #closeLoginModal {
-  margin-top: 12px;
-  padding: 4px 12px;
-}
-
 /* Cancel & Back Buttons - Underline on hover only */
 .modalContent #closePlanModal,
 .modalContent #closeSignupModal,
@@ -484,16 +423,6 @@ footer a:hover{text-decoration:underline}
   }
   .review-body {
     font-size: 0.98rem;
-  }
-}
-
-@media (max-width: 440px) {
-  #loginModal .login-actions-row {
-    flex-direction: column;
-    gap: 8px;
-  }
-  #loginModal #modalLoginBtn {
-    width: 100%;
   }
 }
 </style>
@@ -754,11 +683,7 @@ footer a:hover{text-decoration:underline}
 <p style="margin-top:-8px; color:#cfe1ee; font-size:0.95rem;">Log in to access or renew your membership</p>
 <input type="email" id="loginEmail" placeholder="Enter your email"/>
 <input type="password" id="loginPassword" placeholder="Enter your password"/>
-
-<div class="login-actions-row">
-  <button class="btn" id="modalLoginBtn">Login</button>
-  <a href="#" id="resetLinkModal">Forgot your password?</a>
-</div>
+<button class="btn" id="modalLoginBtn">Login</button>
 
 <div class="payment-separator">— OR —</div>
 <button type="button" class="google-btn" id="googleLoginBtn">
@@ -767,6 +692,7 @@ footer a:hover{text-decoration:underline}
 </button>
 
 <button id="closeLoginModal">Cancel</button>
+<p style="margin-top:15px;"><a href="#" id="resetLinkModal" style="color:#ffffff;">Forgot your password?</a></p>
 </div>
 </div>
 
