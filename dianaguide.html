@@ -253,6 +253,7 @@ footer {
   <div class="nav-section-title">Advanced</div>
   <a data-section="bans">Pick/Ban</a>
   <a data-section="pros">Pros & Cons</a>
+  <a data-section="mistakes">Common Mistakes</a>
   <a data-section="extra">Extra Tips</a>
   <a data-section="outro">Outro</a>
 </div>
@@ -279,6 +280,7 @@ footer {
     <div class="nav-section-title">Advanced</div>
     <a data-section="bans">Pick/Ban</a>
     <a data-section="pros">Pros & Cons</a>
+    <a data-section="mistakes">Common Mistakes</a>
     <a data-section="extra">Extra Tips</a>
     <a data-section="outro">Outro</a>
   </div>
@@ -307,7 +309,7 @@ function toggleMobileMenu(){
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-  
+
   const firebaseConfig = {
     apiKey: "AIzaSyCFRcEV7wdivqONnkjJubAZOjPMixrHMBI",
     authDomain: "lol-fundamentals.firebaseapp.com",
@@ -323,17 +325,47 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 
   let cachedData = null;
 
+  function renderSectionValue(sectionKey, rawValue) {
+    if (typeof rawValue === 'string') {
+      return rawValue;
+    }
+
+    if (Array.isArray(rawValue)) {
+      const items = rawValue
+        .map((item) => {
+          if (typeof item === 'string') return `<li style="margin-bottom:0.5em;">${item}</li>`;
+          if (item && typeof item === 'object') {
+            const label = item.title || item.text || JSON.stringify(item);
+            return `<li style="margin-bottom:0.5em;">${label}</li>`;
+          }
+          return '';
+        })
+        .join('');
+      return `<h2>Common Diana Mistakes</h2><ol style="padding-left:20px;">${items}</ol>`;
+    }
+
+    if (rawValue && typeof rawValue === 'object') {
+      const entries = Object.entries(rawValue)
+        .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+        .map(([, v]) => `<li style="margin-bottom:0.5em;">${String(v)}</li>`)
+        .join('');
+      return `<h2>Common Diana Mistakes</h2><ol style="padding-left:20px;">${entries}</ol>`;
+    }
+
+    return '';
+  }
+
   async function initializeGuide() {
     try {
       const docRef = doc(db, "premiumContent", "diana_mid_guide");
       const docSnap = await getDoc(docRef);
-      
+
       if (docSnap.exists()) {
         cachedData = docSnap.data();
-        
+
         const documentKeys = Object.keys(cachedData);
         const activeIntroKey = documentKeys.find(k => k.trim().toLowerCase() === 'intro') || documentKeys[0];
-        
+
         if (activeIntroKey) {
           showSection(activeIntroKey);
         } else {
@@ -353,11 +385,16 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 
   function showSection(sectionKey) {
     const contentBox = document.getElementById('content');
-    
-    const actualKey = cachedData ? Object.keys(cachedData).find(k => k.trim().toLowerCase() === sectionKey.trim().toLowerCase()) : null;
-    
-    if (actualKey && cachedData[actualKey]) {
-      contentBox.innerHTML = cachedData[actualKey];
+
+    const actualKey = cachedData
+      ? Object.keys(cachedData).find(k => k.trim().toLowerCase() === sectionKey.trim().toLowerCase())
+      : null;
+
+    const rawValue = actualKey ? cachedData[actualKey] : null;
+    const rendered = rawValue !== undefined && rawValue !== null ? renderSectionValue(sectionKey, rawValue) : '';
+
+    if (rendered) {
+      contentBox.innerHTML = rendered;
     } else {
       const keysList = cachedData ? Object.keys(cachedData).map(k => `"${k}"`).join(', ') : 'none';
       contentBox.innerHTML = `
